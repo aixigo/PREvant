@@ -690,7 +690,7 @@ impl K8sDeploymentUnit {
         )
     }
 
-    async fn fetch_writable_api_resources(
+    pub(super) async fn fetch_writable_api_resources(
         app_name: &AppName,
         client: Client,
     ) -> Result<HashSet<ApiResource>> {
