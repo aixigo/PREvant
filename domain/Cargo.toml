@@ -25,9 +25,9 @@ url = { workspace = true }
 
 [dev-dependencies]
 anyhow = { workspace = true }
-assert-json-diff = { workspace = true }
 pretty_assertions = { workspace = true }
 rstest = { workspace = true }
+serde-json-assert = { workspace = true }
 sha2 = { workspace = true }
 tokio = { workspace = true }
 toml = { workspace = true }

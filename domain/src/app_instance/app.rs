@@ -280,9 +280,9 @@ impl AppWithHostMeta {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use assert_json_diff::assert_json_eq;
     use chrono::TimeDelta;
     use openidconnect::{IssuerUrl, SubjectIdentifier};
+    use serde_json_assert::assert_json_eq;
 
     #[test]
     fn serialize_service() {

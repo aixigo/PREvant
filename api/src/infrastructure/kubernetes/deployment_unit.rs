@@ -1771,7 +1771,7 @@ impl K8sDeploymentUnit {
     }
 
     /// Test helper method to clear out date that is set randomly when self [`K8sDeploymentUnit`] in
-    /// [`assert_json_diff::assert_json_include!`].
+    /// [`serde_json_assert::assert_json_include!`].
     #[cfg(test)]
     pub(super) fn without_date_annotations(mut self) -> Self {
         for metadata in self
@@ -2295,7 +2295,7 @@ mod tests {
         )
         .await?;
 
-        assert_json_diff::assert_json_eq!(
+        serde_json_assert::assert_json_eq!(
             unit.secrets,
             serde_json::json!([{
                 "apiVersion": "v1",
@@ -2348,7 +2348,7 @@ mod tests {
         )
         .await?;
 
-        assert_json_diff::assert_json_eq!(
+        serde_json_assert::assert_json_eq!(
             unit.deployments,
             serde_json::json!([{
                 "apiVersion": "apps/v1",
@@ -2606,7 +2606,7 @@ mod tests {
         assert!(unit.services.is_empty());
         assert!(unit.traefik_ingresses.is_empty());
         assert!(unit.traefik_middlewares.is_empty());
-        assert_json_diff::assert_json_eq!(
+        serde_json_assert::assert_json_eq!(
             unit.deployments,
             serde_json::json!([{
                 "apiVersion": "apps/v1",
@@ -3754,7 +3754,7 @@ spec:
         )
         .await?;
 
-        assert_json_diff::assert_json_eq!(
+        serde_json_assert::assert_json_eq!(
             unit.without_managed_data(),
             serde_json::json!([
               {
@@ -3921,7 +3921,7 @@ spec:
                 })
                 .unwrap();
 
-            assert_json_diff::assert_json_include!(
+            serde_json_assert::assert_json_include!(
                 actual: payload,
                 expected: serde_json::json!([
                     {
@@ -4026,7 +4026,7 @@ spec:
                 })
                 .unwrap();
 
-            assert_json_diff::assert_json_include!(
+            serde_json_assert::assert_json_include!(
                 actual: payload,
                 expected: serde_json::json!([
                     {
@@ -4082,9 +4082,9 @@ spec:
                 create_cluster_and_expose_k8s_config, payloads::namespace_payload,
             },
         };
-        use assert_json_diff::assert_json_eq;
         use k8s_openapi::api::core::v1::Namespace;
         use kube::{Config, config::Kubeconfig};
+        use serde_json_assert::assert_json_eq;
         use uuid::Uuid;
 
         /// This tests bootstraps at first a secret with a random value because

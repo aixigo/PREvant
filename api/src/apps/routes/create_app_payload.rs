@@ -124,9 +124,9 @@ impl<'r> FromData<'r> for CreateAppPayload {
 mod tests {
     use super::*;
     use crate::http_result::HttpApiError;
-    use assert_json_diff::assert_json_include;
     use rocket::{http::ContentType, local::asynchronous::Client};
     use serde_json::json;
+    use serde_json_assert::assert_json_include;
 
     #[rocket::post("/", data = "<data>")]
     fn test_route(

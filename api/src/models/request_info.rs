@@ -112,8 +112,8 @@ impl<'r> FromRequest<'r> for RequestInfo {
 mod tests {
     use super::*;
     use crate::http_result::HttpApiError;
-    use assert_json_diff::assert_json_include;
     use rocket::{http::Header, local::asynchronous::Client, routes};
+    use serde_json_assert::assert_json_include;
 
     #[rocket::get("/")]
     pub(super) async fn test_route(

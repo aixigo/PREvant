@@ -1233,7 +1233,7 @@ mod tests {
             &None,
         );
 
-        assert_json_diff::assert_json_include!(
+        serde_json_assert::assert_json_include!(
             actual: payload,
             expected: serde_json::json!({
               "apiVersion": "apps/v1",
@@ -1308,7 +1308,7 @@ mod tests {
             &None,
         );
 
-        assert_json_diff::assert_json_include!(
+        serde_json_assert::assert_json_include!(
             actual: payload,
             expected: serde_json::json!({
               "apiVersion": "apps/v1",
@@ -1386,7 +1386,7 @@ mod tests {
             &None,
         );
 
-        assert_json_diff::assert_json_include!(
+        serde_json_assert::assert_json_include!(
             actual: payload,
             expected: serde_json::json!({
               "apiVersion": "apps/v1",
@@ -1467,7 +1467,7 @@ mod tests {
             &None,
         );
 
-        assert_json_diff::assert_json_include!(
+        serde_json_assert::assert_json_include!(
             actual: payload,
             expected: serde_json::json!({
               "apiVersion": "apps/v1",
@@ -1548,7 +1548,7 @@ mod tests {
             traefik_version,
         );
 
-        assert_json_diff::assert_json_include!(
+        serde_json_assert::assert_json_include!(
             actual: payload,
             expected: serde_json::json!({
               "apiVersion": api_version,
@@ -1606,7 +1606,7 @@ mod tests {
             traefik_version,
         );
 
-        assert_json_diff::assert_json_include!(
+        serde_json_assert::assert_json_include!(
             actual: payload,
             expected: serde_json::json!({
               "apiVersion": api_version,
@@ -1653,7 +1653,7 @@ mod tests {
             traefik_version,
         );
 
-        assert_json_diff::assert_json_include!(
+        serde_json_assert::assert_json_include!(
             actual: payload,
             expected: serde_json::json!([{
               "apiVersion": api_version,
@@ -1727,7 +1727,7 @@ mod tests {
             traefik_version,
         );
 
-        assert_json_diff::assert_json_include!(
+        serde_json_assert::assert_json_include!(
             actual: payload,
             expected: serde_json::json!([{
               "apiVersion": api_version,
@@ -1794,7 +1794,7 @@ mod tests {
             )])),
         );
 
-        assert_json_diff::assert_json_include!(
+        serde_json_assert::assert_json_include!(
             actual:payload,
             expected:serde_json::json!({
               "apiVersion": "apps/v1",
@@ -1884,7 +1884,7 @@ mod tests {
             &None,
         );
 
-        assert_json_diff::assert_json_include!(
+        serde_json_assert::assert_json_include!(
             actual: payload,
             expected: serde_json::json!({
               "apiVersion": "apps/v1",
@@ -2177,9 +2177,9 @@ mod tests {
 
     mod convert_k8s_ingress_to_traefik_ingress {
         use super::super::*;
-        use assert_json_diff::assert_json_include;
         use k8s_openapi::api::{core::v1::ServicePort, networking::v1::*};
         use pretty_assertions::assert_eq;
+        use serde_json_assert::assert_json_include;
 
         #[test]
         fn nginx_rewrite_without_path_type() -> Result<(), Box<ConvertK8sIngressError>> {

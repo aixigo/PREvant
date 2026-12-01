@@ -27,10 +27,10 @@
 use crate::config::{Config, JiraConfig};
 use crate::http_result::{HttpApiError, HttpResult};
 use crate::models::ticket_info::TicketInfo;
-use domain::{app_instance::App, AppName};
+use domain::{AppName, app_instance::App};
 use evmap::{ReadHandleFactory, WriteHandle};
-use futures::stream::FuturesUnordered;
 use futures::StreamExt;
+use futures::stream::FuturesUnordered;
 use http_api_problem::{HttpApiProblem, StatusCode};
 use jira_query::{JiraInstance, JiraQueryError};
 use log::debug;
@@ -231,7 +231,9 @@ impl TicketsCrawler {
                         debug!("Cannot query issue information for {issues:?}");
                     }
                     Err(JiraQueryError::Request(err)) if err.is_decode() => {
-                        debug!("Cannot deserialize issue, assuming it cannot be decoded due to issue not being found: {err}");
+                        debug!(
+                            "Cannot deserialize issue, assuming it cannot be decoded due to issue not being found: {err}"
+                        );
                     }
                     Err(err) => {
                         log::error!("Cannot fetch ticketing information: {err}");
@@ -248,8 +250,8 @@ impl TicketsCrawler {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use assert_json_diff::assert_json_eq;
     use rocket::{http::ContentType, local::asynchronous::Client};
+    use serde_json_assert::assert_json_eq;
     use std::str::FromStr;
     use url::Url;
 

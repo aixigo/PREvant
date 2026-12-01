@@ -1533,7 +1533,7 @@ mod tests {
         );
 
         let json = serde_json::to_value(&options).unwrap();
-        assert_json_diff::assert_json_eq!(
+        serde_json_assert::assert_json_eq!(
             json,
             serde_json::json!({
               "HostConfig": {
@@ -1578,7 +1578,7 @@ mod tests {
         );
 
         let json = serde_json::to_value(&options).unwrap();
-        assert_json_diff::assert_json_eq!(
+        serde_json_assert::assert_json_eq!(
             json,
             serde_json::json!({
               "Env": [
@@ -1624,7 +1624,7 @@ mod tests {
         );
 
         let json = serde_json::to_value(&options).unwrap();
-        assert_json_diff::assert_json_eq!(
+        serde_json_assert::assert_json_eq!(
             json,
             serde_json::json!({
               "Env": [
@@ -1756,7 +1756,7 @@ mod tests {
         );
 
         let json = serde_json::to_value(&options).unwrap();
-        assert_json_diff::assert_json_eq!(
+        serde_json_assert::assert_json_eq!(
             json,
             serde_json::json!({
               "HostConfig": {
@@ -1797,7 +1797,7 @@ mod tests {
         );
 
         let json = serde_json::to_value(&options).unwrap();
-        assert_json_diff::assert_json_include!(
+        serde_json_assert::assert_json_include!(
             actual: json,
             expected: serde_json::json!({
               "Labels": {
