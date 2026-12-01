@@ -164,16 +164,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d3fb67a6e08acf24fdeccbac2cb6ac4305825bd1f117462e0e6f2f193345ad56"
 
 [[package]]
-name = "assert-json-diff"
-version = "2.0.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "47e4f2b81832e72834d7518d8487a0396a28cc408186a2e8854c0f98011faf12"
-dependencies = [
- "serde",
- "serde_json",
-]
-
-[[package]]
 name = "astral-tokio-tar"
 version = "0.6.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1428,7 +1418,6 @@ name = "domain"
 version = "0.0.0"
 dependencies = [
  "anyhow",
- "assert-json-diff",
  "async-trait",
  "chrono",
  "handlebars",
@@ -1442,6 +1431,7 @@ dependencies = [
  "rstest",
  "secstr",
  "serde",
+ "serde-json-assert",
  "serde-value",
  "serde_derive",
  "serde_json",
@@ -1801,6 +1791,15 @@ name = "fixedbitset"
 version = "0.5.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1d674e81391d1e1ab681a28d99df07927c6d4aa5b027d7da16ba32d1d21ecd99"
+
+[[package]]
+name = "float-cmp"
+version = "0.10.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b09cf3155332e944990140d967ff5eceb70df778b34f77d8075db46e4704e6d8"
+dependencies = [
+ "num-traits",
+]
 
 [[package]]
 name = "float16"
@@ -4170,7 +4169,6 @@ name = "prevant"
 version = "0.9.0"
 dependencies = [
  "anyhow",
- "assert-json-diff",
  "async-stream",
  "async-trait",
  "base64 0.23.1",
@@ -4214,6 +4212,7 @@ dependencies = [
  "schemars 1.2.3",
  "secstr",
  "serde",
+ "serde-json-assert",
  "serde-value",
  "serde_derive",
  "serde_json",
@@ -5098,6 +5097,17 @@ checksum = "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
 dependencies = [
  "serde_core",
  "serde_derive",
+]
+
+[[package]]
+name = "serde-json-assert"
+version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e1868f55385c1cbda8c62aec205ab5874536f3492e11456e04265509848fe982"
+dependencies = [
+ "float-cmp",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]

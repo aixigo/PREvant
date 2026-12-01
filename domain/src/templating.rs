@@ -309,11 +309,10 @@ pub mod handlebars_helper {
 
 #[cfg(test)]
 mod tests {
+    use super::*;
     use crate::AppName;
     use anyhow::Result;
-
-    use super::*;
-    use assert_json_diff::assert_json_eq;
+    use serde_json_assert::assert_json_eq;
     use std::str::FromStr;
 
     #[test]

@@ -70,10 +70,10 @@ uuid = { workspace = true }
 yansi = "1.0"
 
 [dev-dependencies]
-assert-json-diff = { workspace = true }
 figment = { version = "0.10", features = ["test"] }
 pretty_assertions = { workspace = true }
 rstest = { workspace = true }
+serde-json-assert = { workspace = true }
 tempfile = "3.27"
 testcontainers = { workspace = true }
 testcontainers-modules = { workspace = true }

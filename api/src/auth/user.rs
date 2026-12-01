@@ -1,4 +1,4 @@
-use openidconnect::{core::CoreGenderClaim, IdTokenClaims};
+use openidconnect::{IdTokenClaims, core::CoreGenderClaim};
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone)]
@@ -48,9 +48,9 @@ impl<'de> Deserialize<'de> for AdditionalClaims {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use assert_json_diff::assert_json_eq;
     use chrono::TimeZone;
     use openidconnect::{IssuerUrl, StandardClaims, SubjectIdentifier};
+    use serde_json_assert::assert_json_eq;
 
     #[test]
     fn serialize_additional_claims() {

@@ -547,8 +547,8 @@ mod tests {
         app_instance::ContainerType,
         templating::{ApplicationTemplateData, ServiceOrServices, ServiceTemplateData},
     };
-    use assert_json_diff::assert_json_eq;
     use serde_json::from_value;
+    use serde_json_assert::assert_json_eq;
     use std::str::FromStr;
 
     #[test]

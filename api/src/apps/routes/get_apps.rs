@@ -1,24 +1,24 @@
 use crate::{
     apps::{
+        Apps, HostMetaCache,
         repository::{AppPostgresRepository, BackupUpdateReceiver},
         routes::AppV2,
-        Apps, HostMetaCache,
     },
     http_result::{HttpApiError, HttpResult},
     models::RequestInfo,
 };
 use domain::{
-    app_instance::{App, AppWithHostMeta},
     AppName,
+    app_instance::{App, AppWithHostMeta},
 };
 use http::StatusCode;
 use http_api_problem::HttpApiProblem;
 use rocket::{
+    Shutdown, State,
     response::stream::{Event, EventStream},
     serde::json::Json,
-    Shutdown, State,
 };
-use serde::{ser::SerializeMap as _, Serialize};
+use serde::{Serialize, ser::SerializeMap as _};
 use std::collections::HashMap;
 use tokio::{select, sync::watch::Receiver};
 use tokio_stream::StreamExt;
@@ -236,12 +236,12 @@ pub(super) async fn stream_apps_v2(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use assert_json_diff::assert_json_eq;
     use chrono::Utc;
     use domain::{
-        app_instance::{Service, ServiceStatus, ServiceWithHostMeta, WebHostMeta},
         Owner,
+        app_instance::{Service, ServiceStatus, ServiceWithHostMeta, WebHostMeta},
     };
+    use serde_json_assert::assert_json_eq;
     use std::{collections::HashSet, str::FromStr};
     use url::Url;
 
@@ -475,13 +475,13 @@ mod tests {
         use crate::apps::{AppProcessingQueue, Apps, CreateOrUpdateParams, HostMetaCache};
         use crate::config::Config;
         use crate::infrastructure::Dummy;
-        use assert_json_diff::assert_json_include;
         use domain::app_instance::App;
         use domain::{AppName, blueprint_service};
         use rocket::http::ContentType;
         use rocket::local::asynchronous::Client;
-        use serde_json::json;
         use serde_json::Value;
+        use serde_json::json;
+        use serde_json_assert::assert_json_include;
         use std::collections::HashMap;
 
         async fn set_up_rocket_with_dummy_infrastructure_and_a_running_app(
@@ -510,8 +510,8 @@ mod tests {
         }
 
         #[tokio::test]
-        async fn host_header_response_with_xforwardedhost_and_port_xforwardedproto_and_xforwardedport(
-        ) -> Result<(), crate::apps::AppsError> {
+        async fn host_header_response_with_xforwardedhost_and_port_xforwardedproto_and_xforwardedport()
+        -> Result<(), crate::apps::AppsError> {
             let (host_meta_cache, mut host_meta_crawler) =
                 crate::apps::host_meta_crawling(Config::default());
             let client =
@@ -546,8 +546,8 @@ mod tests {
             Ok(())
         }
         #[tokio::test]
-        async fn host_header_response_with_xforwardedhost_xforwardedproto_and_xforwardedport(
-        ) -> Result<(), crate::apps::AppsError> {
+        async fn host_header_response_with_xforwardedhost_xforwardedproto_and_xforwardedport()
+        -> Result<(), crate::apps::AppsError> {
             let (host_meta_cache, mut host_meta_crawler) =
                 crate::apps::host_meta_crawling(Config::default());
             let client =
@@ -580,8 +580,8 @@ mod tests {
         }
 
         #[tokio::test]
-        async fn host_header_response_with_xforwardedproto_and_other_default_values(
-        ) -> Result<(), crate::apps::AppsError> {
+        async fn host_header_response_with_xforwardedproto_and_other_default_values()
+        -> Result<(), crate::apps::AppsError> {
             let (host_meta_cache, mut host_meta_crawler) =
                 crate::apps::host_meta_crawling(Config::default());
             let client =
@@ -612,8 +612,8 @@ mod tests {
         }
 
         #[tokio::test]
-        async fn host_header_response_with_xforwardedhost_and_other_default_values(
-        ) -> Result<(), crate::apps::AppsError> {
+        async fn host_header_response_with_xforwardedhost_and_other_default_values()
+        -> Result<(), crate::apps::AppsError> {
             let (host_meta_cache, mut host_meta_crawler) =
                 crate::apps::host_meta_crawling(Config::default());
             let client =
@@ -643,8 +643,8 @@ mod tests {
         }
 
         #[tokio::test]
-        async fn host_header_response_with_xforwardedport_and_default_values(
-        ) -> Result<(), crate::apps::AppsError> {
+        async fn host_header_response_with_xforwardedport_and_default_values()
+        -> Result<(), crate::apps::AppsError> {
             let (host_meta_cache, mut host_meta_crawler) =
                 crate::apps::host_meta_crawling(Config::default());
             let client =

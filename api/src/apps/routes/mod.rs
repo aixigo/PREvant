@@ -679,13 +679,13 @@ impl<'r> FromRequest<'r> for Hooks<'r> {
 #[cfg(test)]
 mod tests {
     use crate::apps::routes::{AppV1, AppV2};
-    use assert_json_diff::assert_json_eq;
     use chrono::Utc;
     use domain::{
         Owner,
         app_instance::{App, Service, ServiceStatus},
     };
     use openidconnect::{IssuerUrl, SubjectIdentifier};
+    use serde_json_assert::assert_json_eq;
     use std::collections::HashSet;
 
     mod parse_wait_for_queue_options_from_request {
@@ -801,8 +801,8 @@ mod tests {
             infrastructure::Dummy,
             registry::RegistryError,
         };
-        use assert_json_diff::assert_json_eq;
         use rocket::{http::ContentType, local::asynchronous::Client, routes};
+        use serde_json_assert::assert_json_eq;
 
         #[tokio::test]
         async fn invalid_service_payload() {
@@ -944,8 +944,8 @@ mod tests {
             apps::{AppProcessingQueue, Apps},
             infrastructure::Dummy,
         };
-        use assert_json_diff::assert_json_include;
         use rocket::{http::ContentType, local::asynchronous::Client, routes};
+        use serde_json_assert::assert_json_include;
 
         macro_rules! config_from_str {
             ( $config_str:expr_2021 ) => {
@@ -1206,13 +1206,13 @@ mod tests {
             config_from_str,
             infrastructure::Dummy,
         };
-        use assert_json_diff::assert_json_include;
         use http::header::LOCATION;
         use rocket::{
             http::{Accept, ContentType, Header, Status},
             local::asynchronous::Client,
             routes,
         };
+        use serde_json_assert::assert_json_include;
         use std::time::Duration;
 
         async fn create_client() -> Client {

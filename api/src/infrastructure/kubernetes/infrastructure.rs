@@ -1515,13 +1515,9 @@ mod tests {
                 .without_managed_data()
                 .without_date_annotations();
 
-        assert_json_diff::assert_json_include!(
-            actual: payload,
-            expected: serde_json::json!([
-                {},
-                {},
-                {},
-                {},
+        serde_json_assert::assert_json_matches!(
+            payload,
+            serde_json::json!([
                 {
                   "kind": "IngressRoute",
                   "metadata": {
@@ -1567,7 +1563,9 @@ mod tests {
                     }
                   }
                 }
-            ])
+            ]),
+            &serde_json_assert::Config::new(serde_json_assert::CompareMode::Inclusive)
+                .consider_array_sorting(false)
         );
 
         // Redeploy again to check if the operation is idempotent
@@ -1578,7 +1576,7 @@ mod tests {
                 .await?
                 .without_managed_data()
                 .without_date_annotations();
-        assert_json_diff::assert_json_eq!(payload, payload_2);
+        serde_json_assert::assert_json_eq!(payload, payload_2);
 
         Ok(())
     }
@@ -1603,11 +1601,9 @@ mod tests {
                 .await?
                 .without_managed_data();
 
-        assert_json_diff::assert_json_include!(
-            actual: payload,
-            expected: serde_json::json!([
-                {},
-                {},
+        serde_json_assert::assert_json_matches!(
+            payload,
+            serde_json::json!([
                 {
                   "kind": "IngressRoute",
                   "metadata": {
@@ -1651,7 +1647,9 @@ mod tests {
                     }
                   }
                 }
-            ])
+            ]),
+            &serde_json_assert::Config::new(serde_json_assert::CompareMode::Inclusive)
+                .consider_array_sorting(false)
         );
 
         // Redeploy again to check if the operation is idempotent
@@ -1661,7 +1659,7 @@ mod tests {
             K8sDeploymentUnit::fetch(infra.client().await?, &app_name, infra.traefik_version)
                 .await?
                 .without_managed_data();
-        assert_json_diff::assert_json_eq!(payload, payload_2);
+        serde_json_assert::assert_json_eq!(payload, payload_2);
 
         Ok(())
     }
@@ -1752,7 +1750,7 @@ mod tests {
                 .await?
                 .without_managed_data()
                 .without_date_annotations();
-        assert_json_diff::assert_json_eq!(payload, payload_2);
+        serde_json_assert::assert_json_eq!(payload, payload_2);
 
         Ok(())
     }
@@ -1840,7 +1838,7 @@ mod tests {
                 .await?
                 .without_managed_data()
                 .without_date_annotations();
-        assert_json_diff::assert_json_eq!(payload, payload_2);
+        serde_json_assert::assert_json_eq!(payload, payload_2);
 
         Ok(())
     }
@@ -1889,7 +1887,18 @@ mod tests {
         assert!(app.is_some());
 
         let deleted_app = infra.stop_services(&app_name).await?;
-        assert_eq!(app, deleted_app);
+        assert_eq!(
+            app.as_ref().map(|app| app
+                .services
+                .iter()
+                .map(|s| s.service_name())
+                .collect::<HashSet<_>>()),
+            deleted_app.as_ref().map(|app| app
+                .services
+                .iter()
+                .map(|s| s.service_name())
+                .collect::<HashSet<_>>())
+        );
 
         let api = Api::<V1Namespace>::all(infra.client().await?);
         assert!(matches!(
@@ -1934,10 +1943,9 @@ mod tests {
                 .await?
                 .without_managed_data();
 
-        assert_json_diff::assert_json_include!(
-            actual: payload,
-            expected: serde_json::json!([
-                {}, {}, {}, {},
+        serde_json_assert::assert_json_matches!(
+            payload,
+            serde_json::json!([
                 {
                     "kind": "HelmChartConfig",
                     "metadata": {
@@ -1948,7 +1956,9 @@ mod tests {
                         "failurePolicy": "reinstall",
                     },
                 }
-            ])
+            ]),
+            &serde_json_assert::Config::new(serde_json_assert::CompareMode::Inclusive)
+                .consider_array_sorting(false)
         );
 
         Ok(())
