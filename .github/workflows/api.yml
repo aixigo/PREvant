@@ -14,9 +14,7 @@ jobs:
       - uses: actions/checkout@master
 
       - name: Install latest stable
-        uses: actions-rust-lang/setup-rust-toolchain@v1
-        with:
-          rustflags: ""
+        uses: actions-rust-lang/setup-rust-toolchain@v2
 
       - name: Run cargo test for PREvant domain
         run:
@@ -33,9 +31,7 @@ jobs:
       - uses: actions/checkout@master
 
       - name: Install latest stable
-        uses: actions-rust-lang/setup-rust-toolchain@v1
-        with:
-          rustflags: ""
+        uses: actions-rust-lang/setup-rust-toolchain@v2
 
       - name: Run cargo doc
         run:

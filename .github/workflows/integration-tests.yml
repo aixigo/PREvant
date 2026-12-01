@@ -13,14 +13,22 @@ jobs:
       steps:
          - uses: actions/checkout@v4
 
-         - name: Set up Docker Buildx
-           uses: docker/setup-buildx-action@v3
+         - name: Install latest stable Rust
+           uses: actions-rust-lang/setup-rust-toolchain@v2
+
+         - name: Setup Node.js via PNPM
+           uses: pnpm/setup@v3
+           with:
+              runtime: node@22
+              version: 12
+              working-directory: frontend/
+              cache: true
 
          - name: Build image
-           uses: docker/build-push-action@v6
-           with:
-              tags: aixigo/prevant:latest
-              outputs: "type=docker,dest=${{ runner.temp }}/prevant-image.tar"
+           run: make release-image
+
+         - name: Save image
+           run: docker save aixigo/prevant:latest -o ${{ runner.temp }}/prevant-image.tar
 
          - uses: actions/upload-artifact@v4
            name: Upload image
@@ -66,14 +74,13 @@ jobs:
 
          - uses: actions/checkout@v4
 
-         - name: Install latest stable
-           uses: actions-rust-lang/setup-rust-toolchain@v1
+         - name: Install latest stable Rust
+           uses: actions-rust-lang/setup-rust-toolchain@v2
            with:
-              rustflags: ""
+             build-warnings: allow
 
          - name: Run cargo test
            run:
-              # TODO: make sure that the compose tests run in CI
               cargo test --package prevant-api-tests --test docker --features ci -- --test-threads=1
 
    k3s:
@@ -138,10 +145,8 @@ jobs:
               kubectl apply -f examples/Kubernetes/ingress-traefik-${{matrix.traefik_version}}.yaml
               kubectl wait --for=condition=Ready $(kubectl get pods --selector "app=prevant" --output name)
 
-         - name: Install latest stable
-           uses: actions-rust-lang/setup-rust-toolchain@v1
-           with:
-              rustflags: ""
+         - name: Install latest stable Rust
+           uses: actions-rust-lang/setup-rust-toolchain@v2
 
          - name: Run cargo test
            run:
