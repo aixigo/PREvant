@@ -171,9 +171,19 @@ Some tests rely on fixture files (e.g., AsyncAPI YAMLs) that are only served dur
 
 # Integration Testing
 
-To test the image end-2-end, build the Docker image (`docker build --pull -t
-aixigo/prevant .`) and then choose testing via
-[testcontainers](https://testcontainers.com/) or [k3d].
+The integration tests are centered around the final OCI images that is
+available on [Docker Hub](https://hub.docker.com/r/aixigo/prevant). There are
+Makefile targets available to build release and debug OCI image variants:
+
+```sh
+# Building release image
+make release-image
+# Building the debug variant
+make debug-image
+```
+
+Once the images is built, testing via
+[testcontainers](https://testcontainers.com/) or [k3d] is possible.
 
 ## Testcontainers for Docker Backend
 

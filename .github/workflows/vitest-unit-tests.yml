@@ -20,14 +20,12 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Setup Node.js via PNPM
-        uses: pnpm/setup@v1
+        uses: pnpm/setup@v3
         with:
           runtime: node@22
           version: 12
-
-      - name: Install Dependencies
-        working-directory: frontend
-        run: pnpm ci
+          working-directory: frontend/
+          cache: true
 
       - name: Run Vitest Unit Tests
         working-directory: frontend
