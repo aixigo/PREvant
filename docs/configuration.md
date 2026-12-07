@@ -27,7 +27,7 @@ See [authentication.md](authentication.md) how to configure authentication (high
 > this support has to be implemented first via
 > [#146](https://github.com/aixigo/PREvant/issues/146).
 
-## Runtime Configuration
+## <a name="runtime-configuration"></a>Runtime Configuration
 
 PREvant can be operated in [Docker compose](../examples/Docker/README.md) or
 [Kubernetes](../examples/Kubernetes/README.md) as there are options to
@@ -51,7 +51,7 @@ type = 'Podman'
 [runtime]
 type = 'Kubernetes'
 
-# This map of annotations allow to add additionall annotations to Kubernetes namespaces that will be created
+# This map of annotations allows to add additionall annotations to Kubernetes namespaces that will be created
 # through PREVant. In this example, the annotations will be used to connect the namespaces to a Rancher project.
 # Futher information is provided here: https://stackoverflow.com/a/74405246/5088458
 [runtime.annotations.namespace]
@@ -70,6 +70,20 @@ storageSize = '10g'
 # Storage class denotes the type of storage to be used for companions deployed with storage.
 # Manually managed storage classes can be specified here. If unspecified default storage class will be used.
 storageClass = 'local-path'
+```
+
+In case your Kubernetes cluster has strict requirement the default deployments,
+the following configuration option allows PREvant to apply a default [security
+context for a
+pod](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/#set-the-security-context-for-a-pod)
+to the deployments.
+
+```toml
+[runtime.securityContext]
+runAsUser = 1000
+runAsGroup = 3000
+supplementalGroups = [4000]
+supplementalGroupsPolicy = 'Strict'
 ```
 
 ## Application Options

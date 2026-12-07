@@ -179,6 +179,51 @@ storageStrategy = 'mount-declared-image-volumes'
 - `none` (_default_): Companion is deployed without persistent storage.
 - `mount-declared-image-volumes`: Mounts the volume paths declared within the image, providing persistent storage for the companion.
 
+### Backend Specific Configurations
+
+Some configurations of the environment in that PREvant operates, require that
+companions may have additional runtime configurations. For example, a
+Kubernetes cluster operator may require that all pods/deployments/… have a
+valid [security
+context](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/)
+annotation.
+
+Similar to the `runtime` configurations option in [global runtime
+configurations](./configuration.md#runtime-configuration), for each companion
+the field `runtime` can be used to instruct PREvant to create the bootstrapping
+containers with additional configurations. #### Kubernetes
+
+```toml
+[companions.postgres]
+type = 'application'
+image = 'postgres:latest'
+runtime = {
+   # See subsections for available options
+}
+```
+
+#### Kubernetes
+
+ - `securityContext`: instructs PREvant to create the companion with [security
+   context for a
+   pod](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/#set-the-security-context-for-a-pod)
+   settings (see example below).
+
+   ```toml
+   [companions.postgres]
+   type = 'application'
+   image = 'postgres:latest'
+   [companions.postgres.runtime.securityContext]
+   runAsUser = 1000
+   runAsGroup = 3000
+   supplementalGroups = [4000]
+   supplementalGroupsPolicy = 'Strict'
+   ```
+
+   If not set and the security context is set globally in [global runtime
+   configurations](./configuration.md#runtime-configuration), the default
+   security context will be applied.
+
 ## Bootstrapping From the Infrastructure Backend
 
 When the [static configuration](#static-configuration) is insufficient for your
@@ -208,7 +253,7 @@ underlying infrastructure.
   see [here][zookeeper-yaml-1.2-pr] and [here][kafka-yaml-1.2-pr]).
   :information_source: set `RUST_LOG=info,prevant::infrastructure=trace` to
   debug parsing issues.
-- Docker: not yet implemented but the aim is to support [Docker
+- Docker: not yet implemented this project aims is to support [Docker
   compose][docker-compose] files.
 
 Then before deploying these bootstrapped companions PREvant merges them with
@@ -254,7 +299,7 @@ and the container image:
 Additionally, check out the [builtin extra helpers][builtin-extra-helpers]
 PREvant offers via the [Handlebars Rust library][handlebars-rust].
 
-### Random Secret Generation (Kubernetes)
+### Random Secret Generation
 
 The bootstrapping infrastructure may generate random secrets. For example, if
 an OpenID provider and API is provided by the bootstrapping container, they may
@@ -275,6 +320,51 @@ bootstrapping run, PREvant will mount the existing secret under
 Instead for generating a random value every time, the bootstrapping container
 must look into `/run/secrets/<secret-name>/<secret-data-key>` and reuse the
 value if present. Otherwise, it should generate a random value.
+
+### Backend Specific Configurations
+
+Some configurations of the environment in that PREvant operates, require that
+bootstrapping containers may have additional runtime configurations. For
+example, a Kubernetes cluster operator may require that all pods/deployments/…
+have a valid [security
+context](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/)
+annotation.
+
+Similar to the `runtime` configurations option in [global runtime
+configurations](./configuration.md#runtime-configuration), for each
+bootstrapping container the field `runtime` can be used to instruct PREvant to
+create the bootstrapping containers with additional configurations.
+
+```toml
+[[companions.bootstrapping.containers]]
+image = "registry.example.com/user/bootstrap-helm-chart:latest"
+args = [ "…" ]
+runtime = {
+   # See subsections for available options
+}
+```
+
+#### Kubernetes
+
+ - `securityContext`: instructs PREvant to create the bootstrapping pod with
+   [security context for a
+   container](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/#set-the-security-context-for-a-container)
+   settings (see example below).
+
+   ```toml
+   [[companions.bootstrapping.containers]]
+   image = "registry.example.com/user/bootstrap-helm-chart:latest"
+   args = [ "…" ]
+   [[companions.bootstrapping.containers.runtime.securityContext]]
+   runAsUser = 1000
+   runAsGroup = 3000
+   allowPrivilegeEscalation = true
+   ```
+
+   If not set and the security context is set globally in [global runtime
+   configurations](./configuration.md#runtime-configuration), the default
+   security context will be applied via the pod that runs all bootstrapping
+   containers at once.
 
 [docker-compose]: https://docs.docker.com/compose/
 [handlebars]: https://handlebarsjs.com/
